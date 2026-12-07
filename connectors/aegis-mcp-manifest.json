@@ -1,0 +1,35 @@
+{
+  "name": "aegis-win11-connector",
+  "version": "1.0.0",
+  "builder": "M M Taufiqur Rahman (Bangladesh)",
+  "description": "Structured JSON CLI bridge allowing AI agents, SIEM collectors, and MCP plugins to inspect AEGIS-WIN11 profiles, baseline security posture, drift audits, and autonomous remediation traces.",
+  "entrypoint": "powershell.exe",
+  "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "./tools/Invoke-AegisBridge.ps1"],
+  "tools": [
+    {
+      "name": "aegis_list_profiles",
+      "description": "List all 5 tiered security profiles (Tier 1 Lowest -> Tier 5 Ultra Ultimate Extreme) with key settings.",
+      "commandArgs": ["-Command", "profiles"]
+    },
+    {
+      "name": "aegis_get_status",
+      "description": "Return read-only JSON snapshot of Windows 11 edition, Secure Boot, VBS, LSA PPL, USBSTOR, RDP, and Recall state.",
+      "commandArgs": ["-Command", "status"]
+    },
+    {
+      "name": "aegis_get_latest_audit",
+      "description": "Read the latest 30-point posture audit and tamper/drift report from C:\\SecOps\\Logs\\Audits.",
+      "commandArgs": ["-Command", "latest-audit"]
+    },
+    {
+      "name": "aegis_get_remediation_trace",
+      "description": "Read the recursive self-healing remediation causal trace from C:\\SecOps\\Logs\\remediation_trace.json.",
+      "commandArgs": ["-Command", "remediation-trace"]
+    },
+    {
+      "name": "aegis_validate_profile",
+      "description": "Validate any custom AEGIS profile JSON against the v1.0.0 schema.",
+      "commandArgs": ["-Command", "validate-profile", "-ProfilePath", "${profilePath}"]
+    }
+  ]
+}

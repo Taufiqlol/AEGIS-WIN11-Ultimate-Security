@@ -1,0 +1,112 @@
+{
+  "SchemaVersion": "1.0.0",
+  "Builder": "M M Taufiqur Rahman (Bangladesh)",
+  "Project": "AEGIS-WIN11 (Ultimate Security: Agents Only)",
+  "TierLevel": 3,
+  "TierName": "High-Assurance Fortress (DISA STIG / CIS Level 2)",
+  "Description": "Enterprise/agency-grade defense: Dedicated Admin + Standard User separation, BitLocker XTS-AES-256 TPM+PIN, Hibernate enforced, ASR Block (Safe Set), Controlled Folder Access, WDAC Audit-Ready, Hyper-V/Sandbox isolation, and Watchdog monitoring.",
+  "Execution": {
+    "StagingMode": "AuditFirst",
+    "AutonomousSelfHeal": true,
+    "MaxRemediationAttempts": 6,
+    "MaxRemediationDepth": 4,
+    "AutoRegisterPostRebootResume": true
+  },
+  "Identity": {
+    "SeparateAdminAccount": true,
+    "DedicatedAdminName": "SecAdmin",
+    "DeferDailyDemotion": false,
+    "DisableBuiltInAccounts": true,
+    "UacLevel": "MaximumSignedSecureDesktop",
+    "AccountLockoutThreshold": 5,
+    "AccountLockoutDurationMins": 30,
+    "MinPasswordLength": 16,
+    "EnforceNtlmV2Only": true,
+    "DisableWDigest": true,
+    "ZeroCachedLogons": true,
+    "HideLastUsername": true,
+    "RequireCtrlAltDel": true,
+    "IdleLockSeconds": 300
+  },
+  "KernelAndBitLocker": {
+    "EnforceVbsHvci": true,
+    "EnforceCredentialGuardUefi": true,
+    "EnforceLsaRunAsPpl": true,
+    "EnforceKernelShadowStacks": true,
+    "EnforceVulnerableDriverBlocklist": true,
+    "HardenBcdFlags": true,
+    "BitLockerMode": "TpmAndPin",
+    "BitLockerMinPinLength": 10,
+    "BlockCloudRecoveryBackup": true,
+    "DenyUnencryptedDriveWrite": true,
+    "ForceHibernateOverSleep": true
+  },
+  "Hardware": {
+    "UsbPolicy": "AllowBitLockerEncryptedOnly",
+    "EnforceKernelDmaProtection": true,
+    "DisableBluetooth": true,
+    "DisableLocationAndSensors": true,
+    "DisableNearbySharingAndWifiSense": true,
+    "LockCameraAndMicByDefault": true
+  },
+  "DefenderAndExploit": {
+    "CloudMode": "ZeroSampleLeak",
+    "AsrMode": "BlockSafe",
+    "EnableControlledFolderAccess": true,
+    "EnableNetworkProtection": true,
+    "EnablePuaProtection": true,
+    "ApplyExploitProtectionXml": true,
+    "DisablePowerShellV2": true,
+    "DisableWshAndMshta": true,
+    "BlockOfficeInternetMacros": true,
+    "DisablePrintSpooler": true,
+    "DisableLegacyServices": true
+  },
+  "NetworkAndFirewall": {
+    "FirewallMode": "InboundBlockOnly",
+    "DohProvider": "Quad9",
+    "AllowDohUdpFallback": false,
+    "DisableSmbv1AndInsecureGuest": true,
+    "DisableSmbServer": true,
+    "DisableLlmnrNetbiosMdns": true,
+    "DisableRdpAndWinRM": true,
+    "DisableIpv6Leaks": true,
+    "ApplyTelemetryHostsSinkhole": true,
+    "EnableVpnKillSwitch": false,
+    "VpnInterfaceAlias": "",
+    "VpnExecutable": ""
+  },
+  "AppsAndWdac": {
+    "WdacMode": "Audit",
+    "AllowMicrosoftAndWhql": true,
+    "EnforceScriptIntegrity": true,
+    "IncludeAdminScriptsHashPolicy": true,
+    "EnableHyperVAndSandbox": true,
+    "AllowedAppCategories": ["CoreOS", "Brave", "Edge", "Firefox", "VSCode", "Git", "Antigravity", "Bitwarden", "KeePassXC", "Signal", "Thunderbird", "VPN"],
+    "ExtraAllowedExecutables": [],
+    "ExplicitBlockP2P": true
+  },
+  "PrivacyAndBrowsers": {
+    "DisableRecallAndCopilot": true,
+    "DisableOneDriveSync": true,
+    "DisableTelemetryAndCloudClipboard": true,
+    "DisableKernelCrashDumps": true,
+    "ClearPageFileAtShutdown": true,
+    "HardenBraveGpo": true,
+    "HardenEdgeGpo": true,
+    "HardenFirefoxPolicy": true,
+    "EdgeDisableJitStrict": true
+  },
+  "ForensicsAndWatchdog": {
+    "EnableAdvancedAuditPolicy": true,
+    "EnableProcessCmdLineAudit": true,
+    "EnablePowerShellScriptBlockLog": true,
+    "EnablePowerShellTranscription": true,
+    "ExpandEventLogsMb": 256,
+    "InstallSysmon": true,
+    "SysmonBinaryPath": "",
+    "InstallTamperWatchdogTask": true,
+    "WatchdogAutoHeal": false,
+    "WatchdogIntervalMinutes": 60
+  }
+}

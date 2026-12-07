@@ -1,0 +1,112 @@
+{
+  "SchemaVersion": "1.0.0",
+  "Builder": "M M Taufiqur Rahman (Bangladesh)",
+  "Project": "AEGIS-WIN11 (Ultimate Security: Agents Only)",
+  "TierLevel": 5,
+  "TierName": "ULTRA ULTIMATE EXTREME (Top-1 Sovereign Air-Shield)",
+  "Description": "Maximum achievable Windows 11 Pro hardening: Anti-BadUSB Device Installation seal, BitLocker XTS-AES-256 TPM+Enhanced PIN (12+ chars), 3-attempt account lockout, 3-min idle lock, Enforced WDAC + Script Integrity + SHA-256 Admin hash lock, Default-Deny Outbound Firewall + Hosts Sinkhole + VPN Kill-Switch ready, All 19 ASR Block + Zero-Sample-Leak Defender, Full RAM/Pagefile/CrashDump hygiene, Brave/Edge/Firefox strict GPOs, Sysmon64, and Auto-Healing 30-min SYSTEM Tamper Watchdog.",
+  "Execution": {
+    "StagingMode": "ImmediateEnforce",
+    "AutonomousSelfHeal": true,
+    "MaxRemediationAttempts": 8,
+    "MaxRemediationDepth": 5,
+    "AutoRegisterPostRebootResume": true
+  },
+  "Identity": {
+    "SeparateAdminAccount": true,
+    "DedicatedAdminName": "SecAdmin",
+    "DeferDailyDemotion": false,
+    "DisableBuiltInAccounts": true,
+    "UacLevel": "MaximumSignedSecureDesktop",
+    "AccountLockoutThreshold": 3,
+    "AccountLockoutDurationMins": 60,
+    "MinPasswordLength": 20,
+    "EnforceNtlmV2Only": true,
+    "DisableWDigest": true,
+    "ZeroCachedLogons": true,
+    "HideLastUsername": true,
+    "RequireCtrlAltDel": true,
+    "IdleLockSeconds": 180
+  },
+  "KernelAndBitLocker": {
+    "EnforceVbsHvci": true,
+    "EnforceCredentialGuardUefi": true,
+    "EnforceLsaRunAsPpl": true,
+    "EnforceKernelShadowStacks": true,
+    "EnforceVulnerableDriverBlocklist": true,
+    "HardenBcdFlags": true,
+    "BitLockerMode": "TpmAndPin",
+    "BitLockerMinPinLength": 12,
+    "BlockCloudRecoveryBackup": true,
+    "DenyUnencryptedDriveWrite": true,
+    "ForceHibernateOverSleep": true
+  },
+  "Hardware": {
+    "UsbPolicy": "AntiBadUsbSeal",
+    "EnforceKernelDmaProtection": true,
+    "DisableBluetooth": true,
+    "DisableLocationAndSensors": true,
+    "DisableNearbySharingAndWifiSense": true,
+    "LockCameraAndMicByDefault": true
+  },
+  "DefenderAndExploit": {
+    "CloudMode": "ZeroSampleLeak",
+    "AsrMode": "BlockAll19",
+    "EnableControlledFolderAccess": true,
+    "EnableNetworkProtection": true,
+    "EnablePuaProtection": true,
+    "ApplyExploitProtectionXml": true,
+    "DisablePowerShellV2": true,
+    "DisableWshAndMshta": true,
+    "BlockOfficeInternetMacros": true,
+    "DisablePrintSpooler": true,
+    "DisableLegacyServices": true
+  },
+  "NetworkAndFirewall": {
+    "FirewallMode": "DefaultDenyOutbound",
+    "DohProvider": "Quad9",
+    "AllowDohUdpFallback": false,
+    "DisableSmbv1AndInsecureGuest": true,
+    "DisableSmbServer": true,
+    "DisableLlmnrNetbiosMdns": true,
+    "DisableRdpAndWinRM": true,
+    "DisableIpv6Leaks": true,
+    "ApplyTelemetryHostsSinkhole": true,
+    "EnableVpnKillSwitch": false,
+    "VpnInterfaceAlias": "",
+    "VpnExecutable": ""
+  },
+  "AppsAndWdac": {
+    "WdacMode": "Enforced",
+    "AllowMicrosoftAndWhql": true,
+    "EnforceScriptIntegrity": true,
+    "IncludeAdminScriptsHashPolicy": true,
+    "EnableHyperVAndSandbox": true,
+    "AllowedAppCategories": ["CoreOS", "Brave", "Edge", "Firefox", "VSCode", "Git", "Antigravity", "Bitwarden", "KeePassXC", "Signal", "Thunderbird", "VPN"],
+    "ExtraAllowedExecutables": [],
+    "ExplicitBlockP2P": true
+  },
+  "PrivacyAndBrowsers": {
+    "DisableRecallAndCopilot": true,
+    "DisableOneDriveSync": true,
+    "DisableTelemetryAndCloudClipboard": true,
+    "DisableKernelCrashDumps": true,
+    "ClearPageFileAtShutdown": true,
+    "HardenBraveGpo": true,
+    "HardenEdgeGpo": true,
+    "HardenFirefoxPolicy": true,
+    "EdgeDisableJitStrict": true
+  },
+  "ForensicsAndWatchdog": {
+    "EnableAdvancedAuditPolicy": true,
+    "EnableProcessCmdLineAudit": true,
+    "EnablePowerShellScriptBlockLog": true,
+    "EnablePowerShellTranscription": true,
+    "ExpandEventLogsMb": 512,
+    "InstallSysmon": true,
+    "SysmonBinaryPath": "",
+    "InstallTamperWatchdogTask": true,
+    "WatchdogAutoHeal": true,
+    "WatchdogIntervalMinutes": 30
+  }
+}
